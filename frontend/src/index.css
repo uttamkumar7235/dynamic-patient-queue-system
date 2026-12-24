@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-navy-950: #09223D;
+  --color-navy-900: #0F355D;
+  --color-navy-800: #174678;
+  --color-navy-700: #1F5B98;
+  --color-navy-100: #E4EEF8;
+  --color-navy-50: #F1F6FC;
+
+  --color-sky-100: #E1F0FB;
+  --color-sky-50: #F1F8FE;
+
+  --color-teal-700: #0F766E;
+  --color-teal-600: #0D9488;
+  --color-teal-500: #14B8A6;
+  --color-teal-100: #CCFBF1;
+  --color-teal-50: #EFFCF9;
+
+  --color-canvas: #F2F7FC;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: #0F233A;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+  }
+}
+
+/* Soft daylight private-hospital atmospheric canvas */
+.hospital-mesh-bg {
+  background-color: #F2F7FC;
+  background-image:
+    radial-gradient(at 8% 6%, rgba(186, 230, 253, 0.42) 0px, transparent 52%),
+    radial-gradient(at 92% 10%, rgba(204, 251, 241, 0.36) 0px, transparent 48%),
+    radial-gradient(at 50% 88%, rgba(219, 234, 254, 0.4) 0px, transparent 55%);
+}
+
+/* Frosted glass card surface */
+.glass-card {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 14px 38px -16px rgba(15, 53, 93, 0.1),
+    0 1px 0 0 rgba(255, 255, 255, 0.95) inset;
+}
+
+/* Elevated frosted glass panel */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 20px 50px -20px rgba(15, 53, 93, 0.12),
+    0 1px 0 0 rgba(255, 255, 255, 0.95) inset;
+}
+
+/* Frosted top navigation / sidebar rail */
+.glass-nav {
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-color: rgba(226, 238, 249, 0.9);
+  box-shadow: 0 8px 24px -16px rgba(15, 53, 93, 0.08);
+}
+
+/* Subtle inset sky glass */
+.glass-subtle {
+  background: rgba(240, 248, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(186, 224, 253, 0.55);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth ease-in-out fade-in & slide-down transitions for Notification Center */
+.notification-panel-transition {
+  transition:
+    opacity 260ms ease-in-out,
+    transform 260ms ease-in-out;
+  will-change: opacity, transform;
+}
+
+.notification-row-shell {
+  display: grid;
+  transition: grid-template-rows 340ms ease-in-out;
+}
+
+.notification-row-inner {
+  min-height: 0;
+  overflow: hidden;
+  transition:
+    opacity 340ms ease-in-out,
+    transform 340ms ease-in-out,
+    background-color 450ms ease-in-out;
+  will-change: opacity, transform;
+}
+
+.notification-toast-transition {
+  transition:
+    opacity 340ms ease-in-out,
+    transform 340ms ease-in-out;
+  will-change: opacity, transform;
+}
+
+@keyframes modalBackdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPanelSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes qrScanLine {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateY(188px);
+    opacity: 1;
+  }
+}
+
+.self-checkin-backdrop {
+  animation: modalBackdropFadeIn 220ms ease-out forwards;
+}
+
+.self-checkin-panel {
+  animation: modalPanelSlideIn 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.qr-scan-line {
+  animation: qrScanLine 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .notification-panel-transition,
+  .notification-row-shell,
+  .notification-row-inner,
+  .notification-toast-transition,
+  .self-checkin-backdrop,
+  .self-checkin-panel,
+  .qr-scan-line {
+    transition: none;
+    animation: none;
+  }
+}

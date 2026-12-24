@@ -1,0 +1,6 @@
+{
+  "name": "CliniQueue — Patient Queue & Wait-Time System",
+  "description": "Frontend foundation for an AI-based dynamic patient queue and waiting time prediction healthcare SaaS platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
